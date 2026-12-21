@@ -15,7 +15,7 @@ status: active
 
 ## Cài riêng
 
-Dùng Python từ bản 3.11. Hai lệnh nghiên cứu quỹ và chỉ số giá ngoại tuyến chạy trên Windows. Nếu có sẵn bản sao Git, mở thư mục gốc của nó. Khi repo đã mở quyền truy cập, có thể lấy bản sao bằng lệnh sau.
+Dùng Python từ bản 3.11. Hai lệnh nghiên cứu quỹ và chỉ số giá ngoại tuyến chạy trên Windows. Nếu có sẵn bản sao Git, mở thư mục gốc của nó. Nếu chưa có, lấy bản sao bằng lệnh sau.
 
 ```powershell
 git clone https://github.com/OPC-VN/agent-finance-team.git
@@ -26,7 +26,7 @@ Các lệnh chạy từ mã nguồn chỉ dùng thư viện chuẩn. Nếu muố
 
 ## Cài cùng OpcOS
 
-Dùng bản sao dưới `plugins/agent-finance-team` trong bản cài OpcOS. Nạp bản sao đó vào nền tảng bạn dùng và chạy lệnh từ thư mục gốc. Trước khi máy được cập nhật, phòng tài chính chưa có trong bản đồ trạm. Đặt `WS_AGENT_FINANCE_TEAM` tới đường dẫn tuyệt đối của trạm tài chính cục bộ rồi kiểm tra kết quả phân giải.
+Dùng bản sao dưới `plugins/agent-finance-team` trong bản cài OpcOS. Nạp bản sao đó vào nền tảng bạn dùng và chạy lệnh từ thư mục gốc. Nếu `python scripts/station_resolve.py root` không tìm thấy phòng tài chính, đặt `WS_AGENT_FINANCE_TEAM` tới đường dẫn tuyệt đối của trạm tài chính cục bộ rồi kiểm tra kết quả phân giải.
 
 ```powershell
 python scripts/station_resolve.py root
@@ -41,11 +41,13 @@ Việc nạp plugin hoặc cài gói Python không tạo thư mục dữ liệu.
 
 | Nội dung | Cài riêng | Cài cùng OpcOS |
 | --- | --- | --- |
-| Vị trí trạm | Bản sao Git mặc định dùng `<repo>/workspaces/`. Đặt `WS_AGENT_FINANCE_TEAM` nếu dùng trạm ngoài bản sao hoặc bản sao thiếu dữ liệu Git. | Bộ phân giải dùng phòng tài chính mà bản đồ đã đăng ký cho `finance_workspace` sau khi cập nhật máy. Đặt `WS_AGENT_FINANCE_TEAM` trước khi phòng được đăng ký hoặc khi cần chọn một trạm cục bộ cụ thể. |
+| Vị trí trạm | Bản sao Git mặc định dùng `<repo>/workspaces/`. Đặt `WS_AGENT_FINANCE_TEAM` nếu dùng trạm ngoài bản sao hoặc bản sao thiếu dữ liệu Git. | Bộ phân giải dùng phòng tài chính mà bản đồ đã đăng ký cho `finance_workspace`. Đặt `WS_AGENT_FINANCE_TEAM` khi chưa tìm thấy phòng hoặc khi cần chọn một trạm cục bộ cụ thể. |
 | Ai tạo thư mục | Chạy `python scripts/station_resolve.py init` để tạo trạm, các thư mục con và tệp `station.json`. | OpcOS tạo phòng theo bản đồ trạm. Nếu chỉ định trạm cục bộ, dùng lệnh khởi tạo như khi cài riêng. Có thể tạo một thư mục theo mã đã khai bằng `slot <key> --ensure`. |
-| Biến môi trường | `WS_AGENT_FINANCE_TEAM` chọn thư mục gốc của trạm. Bộ phân giải còn nhận hai biến cũ theo thứ tự `WS_AGENT_FINANCE_LEGAL_TEAM`, rồi `WS_AGENT_INVESTING_TEAM`. | Ba biến trạm có ưu tiên cao hơn bộ phân giải dùng chung. `OPCOS_ROOT` dùng để tìm bộ phân giải. Khi thiếu biến này, đường tìm dựa trên thư mục cha của `OPCOS_WORKSPACES`. |
-| Thứ tự phân giải | `--station` chỉ định trực tiếp → `WS_AGENT_FINANCE_TEAM` → `--entity` nếu yêu cầu pháp nhân trong `studio.local.json` → hai biến cũ theo thứ tự trên → khóa `station` trong `studio.local.json` → bộ phân giải chung nếu có cấu hình → `workspaces/` của bản sao Git nếu không có bộ phân giải chung. | Áp dụng cùng thứ tự. Bộ phân giải OpcOS đã cấu hình được gọi trước đường lùi của bản sao Git. Nếu bộ phân giải báo lỗi, lệnh trả lỗi về cho người gọi. |
+| Biến môi trường | `WS_AGENT_FINANCE_TEAM` chọn thư mục gốc của trạm. Bộ phân giải còn nhận các biến tương thích cũ. | Các biến trạm có ưu tiên cao hơn bộ phân giải dùng chung. `OPCOS_ROOT` dùng để tìm bộ phân giải. Khi thiếu biến này, đường tìm dựa trên thư mục cha của `OPCOS_WORKSPACES`. |
+| Thứ tự phân giải | `--station` chỉ định trực tiếp → `WS_AGENT_FINANCE_TEAM` → `--entity` nếu yêu cầu pháp nhân trong `studio.local.json` → các biến tương thích cũ → khóa `station` trong `studio.local.json` → bộ phân giải chung nếu có cấu hình → `workspaces/` của bản sao Git nếu không có bộ phân giải chung. | Áp dụng cùng thứ tự. Bộ phân giải OpcOS đã cấu hình được gọi trước đường lùi của bản sao Git. Nếu bộ phân giải báo lỗi, lệnh trả lỗi về cho người gọi. |
 | Chuyển sang OpcOS | Ghi lại đường trạm cũ và giữ bản sao dữ liệu. Khi phòng tài chính đã có trên bản đồ, bỏ hoặc cập nhật các biến và khóa `station` còn trỏ về vị trí cũ. | Kiểm tra đường đích, tạo thư mục còn thiếu và chép hồ sơ vào chỗ tương ứng sau khi đối chiếu tệp trùng. Chạy `root` và `slot` để xác nhận đích. Giữ bản cũ cho tới khi kiểm tra xong. Việc phân giải đường dẫn không di chuyển dữ liệu có sẵn. |
+
+`--entity <tên>` chọn trạm theo tên. `studio.local.json` là tệp tùy chọn ở gốc bản sao, không đưa vào Git; khóa `entities` ghi các tên đó kèm đường dẫn tuyệt đối của trạm, khóa `station` đặt trạm mặc định.
 
 Danh sách thư mục cài riêng nằm ở khóa `standalone_scaffold` trong [workspace.station.json](workspace.station.json). Danh sách gồm mô hình, kế hoạch, báo cáo và rủi ro tài chính, thư mục huy động vốn cho bảng vốn, hồ sơ gọi vốn và khoản vay, chỉ số giá ngoại tuyến, ghi chú họp và thông tin trạm.
 

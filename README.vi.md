@@ -28,7 +28,7 @@ Mở thư mục gốc của bản sao để chạy lệnh từ mã nguồn. Dùn
 
 ### Cài cùng OpcOS
 
-Dùng bản sao ở `plugins/agent-finance-team` và trạm tài chính do OpcOS phân giải. Trong lúc máy chưa cập nhật bản đồ trạm, đặt `WS_AGENT_FINANCE_TEAM` tới đường dẫn tuyệt đối của trạm cục bộ.
+Dùng bản sao ở `plugins/agent-finance-team` và trạm tài chính do OpcOS phân giải. Nếu `python scripts/station_resolve.py root` không tìm thấy phòng tài chính, đặt `WS_AGENT_FINANCE_TEAM` tới đường dẫn tuyệt đối của trạm cục bộ.
 
 ## Cách dùng
 
@@ -36,13 +36,13 @@ Bắt đầu với dữ kiện giả có sẵn. Chọn chỗ ghi mới trong tr�
 
 ## Skill và lệnh
 
-Dùng [finance-variance](skills/finance-variance/SKILL.md) để so chênh lệch ngân sách. Dùng [investment-research](skills/investment-research/SKILL.md) để nghiên cứu quỹ và chỉ số giá. Ba lệnh dùng chung một gói Python theo bảng dưới đây.
+Dùng [finance-variance](skills/finance-variance/SKILL.md) để so chênh lệch ngân sách. Dùng [investment-research](skills/investment-research/SKILL.md) để nghiên cứu quỹ và chỉ số giá. Ba lệnh dùng chung một gói Python:
 
-| Lệnh cũ | Lệnh mới |
-| --- | --- |
-| `python -m finance_legal` | `python -m finance_team` |
-| `python -m fund_research` | `python -m finance_team.fund_research` |
-| `python -m offline_price_metrics` | `python -m finance_team.offline_price_metrics` |
+| Lệnh |
+| --- |
+| `python -m finance_team` |
+| `python -m finance_team.fund_research` |
+| `python -m finance_team.offline_price_metrics` |
 
 ## Ví dụ
 

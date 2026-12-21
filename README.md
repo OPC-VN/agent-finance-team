@@ -28,7 +28,7 @@ Open the checkout at its root and run the commands from source. To load the skil
 
 ### With OpcOS
 
-Use the checkout at `plugins/agent-finance-team` and the workspace registered for finance. Set `WS_AGENT_FINANCE_TEAM` to an absolute local station path while your OpcOS workspace map is being updated.
+Use the checkout at `plugins/agent-finance-team` and the workspace registered for finance. If `python scripts/station_resolve.py root` does not find the finance room, set `WS_AGENT_FINANCE_TEAM` to an absolute local station path.
 
 ## Usage
 
@@ -36,13 +36,13 @@ Start with the synthetic examples. Choose a fresh output location in the finance
 
 ## Skills and commands
 
-Use [finance-variance](skills/finance-variance/SKILL.md) for budget variance memos and [investment-research](skills/investment-research/SKILL.md) for fund and closing-price research. The commands share a package, and the legacy forms map as follows.
+Use [finance-variance](skills/finance-variance/SKILL.md) for budget variance memos and [investment-research](skills/investment-research/SKILL.md) for fund and closing-price research. The commands share one package:
 
-| Old command | New command |
-| --- | --- |
-| `python -m finance_legal` | `python -m finance_team` |
-| `python -m fund_research` | `python -m finance_team.fund_research` |
-| `python -m offline_price_metrics` | `python -m finance_team.offline_price_metrics` |
+| Command |
+| --- |
+| `python -m finance_team` |
+| `python -m finance_team.fund_research` |
+| `python -m finance_team.offline_price_metrics` |
 
 ## Demo
 

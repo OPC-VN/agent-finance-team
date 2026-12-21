@@ -15,7 +15,7 @@ status: active
 
 ## Install standalone
 
-Use Python 3.11 or newer. Use Windows to run the fund and offline price commands. From an existing local Git checkout, open the repository root. When the repository is available to you, you can obtain a checkout with:
+Use Python 3.11 or newer. Use Windows to run the fund and offline price commands. From an existing local Git checkout, open the repository root. Otherwise, get a checkout with:
 
 ```powershell
 git clone https://github.com/OPC-VN/agent-finance-team.git
@@ -26,7 +26,7 @@ Run the commands from source without extra Python dependencies. To install the P
 
 ## Install with OpcOS
 
-Use the checkout under `plugins/agent-finance-team` in your OpcOS installation. Load that checkout in your host and run the commands from its root. Until the machine is updated to include the finance room in its OpcOS workspace map, set `WS_AGENT_FINANCE_TEAM` to the absolute path of your local finance workspace. Check the resolved path:
+Use the checkout under `plugins/agent-finance-team` in your OpcOS installation. Load that checkout in your host and run the commands from its root. If `python scripts/station_resolve.py root` does not find the finance room, set `WS_AGENT_FINANCE_TEAM` to the absolute path of your local finance workspace. Check the resolved path:
 
 ```powershell
 python scripts/station_resolve.py root
@@ -41,11 +41,13 @@ Loading the plugin or installing the package leaves data folders to workspace se
 
 | Item | Standalone | With OpcOS |
 | --- | --- | --- |
-| Workspace location | Defaults to `<repo>/workspaces/` in a Git checkout. Set `WS_AGENT_FINANCE_TEAM` for a workspace outside the checkout or for a copy without Git metadata. | The shared resolver maps `finance_workspace` to the registered finance room after the machine update. Set `WS_AGENT_FINANCE_TEAM` before the room is registered or to select a specific local workspace. |
+| Workspace location | Defaults to `<repo>/workspaces/` in a Git checkout. Set `WS_AGENT_FINANCE_TEAM` for a workspace outside the checkout or for a copy without Git metadata. | The shared resolver maps `finance_workspace` to the registered finance room. Set `WS_AGENT_FINANCE_TEAM` if the room is not found or to select a specific local workspace. |
 | Who creates folders | Run `python scripts/station_resolve.py init` to create the local workspace, its folders, and `station.json`. | OpcOS provisions the mapped room. If you use a local override, run the same initializer for it. A declared slot can be created explicitly with `slot <key> --ensure`. |
-| Environment variables | `WS_AGENT_FINANCE_TEAM` selects the workspace. The legacy fallbacks are `WS_AGENT_FINANCE_LEGAL_TEAM` followed by `WS_AGENT_INVESTING_TEAM`. Each selects a workspace root. | The same three variables take precedence over the shared resolver. `OPCOS_ROOT` locates that resolver. If it is unset, the resolver is sought under the parent of `OPCOS_WORKSPACES`. |
-| Resolution order | Explicit `--station` → `WS_AGENT_FINANCE_TEAM` → requested `--entity` from `studio.local.json` → the two legacy variables in order → local `studio.local.json` setting `station` → shared resolver if configured → Git checkout's `workspaces/` if there is no shared resolver. | The same order applies. A configured shared resolver is called before the checkout fallback. An error from the resolver is reported to the caller. |
-| Moving to OpcOS | Record the old workspace path and keep a copy. When the finance room is mapped, clear or update overrides that still point to the old path, including the old variables and any local `station` setting. | Resolve the new path, provision missing folders, and copy records into matching slots after checking for conflicts. Run `root` and `slot` to validate the destination and keep the old copy until you finish checking it. Resolving a path leaves existing files where they are. |
+| Environment variables | `WS_AGENT_FINANCE_TEAM` selects the workspace. Older compatible variables are still accepted and each selects a workspace root. | The same variables take precedence over the shared resolver. `OPCOS_ROOT` locates that resolver. If it is unset, the resolver is sought under the parent of `OPCOS_WORKSPACES`. |
+| Resolution order | Explicit `--station` → `WS_AGENT_FINANCE_TEAM` → requested `--entity` from `studio.local.json` → the older compatible variables → local `studio.local.json` setting `station` → shared resolver if configured → Git checkout's `workspaces/` if there is no shared resolver. | The same order applies. A configured shared resolver is called before the checkout fallback. An error from the resolver is reported to the caller. |
+| Moving to OpcOS | Record the old workspace path and keep a copy. When the finance room is mapped, clear or update overrides that still point to the old path, including older variables and any local `station` setting. | Resolve the new path, provision missing folders, and copy records into matching slots after checking for conflicts. Run `root` and `slot` to validate the destination and keep the old copy until you finish checking it. Resolving a path leaves existing files where they are. |
+
+`--entity <name>` selects a workspace by name. `studio.local.json` is an optional file at the checkout root, kept out of Git, whose `entities` map holds those names with an absolute workspace path each, and whose `station` key sets a default workspace.
 
 The local folder list is in [workspace.station.json](workspace.station.json) under `standalone_scaffold`. It includes the financial model, planning, reports and risk folders, funding folders for cap tables, investor pitch data and loans, offline price metrics, meeting notes, and station metadata.
 
