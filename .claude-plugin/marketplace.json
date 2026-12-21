@@ -1,0 +1,19 @@
+{
+  "name": "agent-finance-team",
+  "description": "Draft budget variance memos and run synthetic offline investment research.",
+  "owner": {
+    "name": "Nguyễn Quang Đức and the OPC Vietnam community"
+  },
+  "plugins": [
+    {
+      "name": "agent-finance-team",
+      "description": "Draft budget variance memos and run synthetic offline investment research.",
+      "version": "0.3.0",
+      "source": "./",
+      "license": "MIT",
+      "author": {
+        "name": "Nguyễn Quang Đức"
+      }
+    }
+  ]
+}

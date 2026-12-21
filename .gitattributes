@@ -1,0 +1,15 @@
+# Chuẩn hoá LF trong repo; checkout theo máy.
+* text=auto eol=lf
+
+*.md   text eol=lf
+*.json text eol=lf
+*.jsonl text eol=lf
+*.py   text eol=lf
+*.ps1  text eol=crlf
+*.html text eol=lf
+*.svg  text eol=lf
+
+*.png  binary
+*.jpg  binary
+*.docx binary
+*.pdf  binary

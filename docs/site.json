@@ -1,0 +1,15 @@
+{
+  "name": "Agent Finance Team",
+  "tagline": "Draft budget variance memos and run synthetic offline investment research.",
+  "repo": "https://github.com/OPC-VN/agent-finance-team",
+  "site": "https://opc-vn.github.io/agent-finance-team/",
+  "license": "MIT",
+  "languages": [
+    "en",
+    "vi"
+  ],
+  "demo_kinds": [
+    "doc"
+  ],
+  "publishable": true
+}

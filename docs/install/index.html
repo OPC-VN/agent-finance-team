@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install Agent Finance Team 0.3.0</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0b0b0e; color: #f4f4f6; font: 16px/1.6 system-ui, sans-serif; }
+  main { max-width: 780px; margin: auto; padding: 28px 22px 56px; }
+  a { color: #00d4ff; }
+  nav, section { padding-bottom: 16px; border-bottom: 1px solid #373740; }
+  h1 { font-size: clamp(28px, 5vw, 42px); line-height: 1.18; }
+  h2 { font-size: 23px; }
+  pre { overflow-x: auto; padding: 14px; border-radius: 8px; background: #18181d; }
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="Page navigation">
+    <a href="../index.html">Overview / Tổng quan</a> · <a href="#english" lang="en">English</a> · <a href="#tieng-viet" lang="vi">Tiếng Việt</a>
+  </nav>
+  <section id="english" lang="en">
+    <h1>Install Agent Finance Team 0.3.0</h1>
+    <p>Use Python 3.11 or newer. Run the commands from a local checkout. The two investment commands require Windows and a local workspace.</p>
+    <h2>Standalone</h2>
+    <p>From the checkout root, install the package in your active Python environment if you want to run it from other folders. Run the second command to initialize the local finance workspace.</p>
+    <pre><code>python -m pip install .
+python scripts/station_resolve.py init</code></pre>
+    <h2>With OpcOS</h2>
+    <p>Open the checkout under <code>plugins/agent-finance-team</code>. Set <code>WS_AGENT_FINANCE_TEAM</code> to the absolute path of the local finance workspace until your OpcOS map includes the finance room.</p>
+    <pre><code>python scripts/station_resolve.py root</code></pre>
+    <p><a href="https://github.com/OPC-VN/agent-finance-team/blob/main/GUIDE.md">Full guide and runnable examples</a></p>
+  </section>
+  <section id="tieng-viet" lang="vi">
+    <h1>Cài Agent Finance Team 0.3.0</h1>
+    <p>Dùng Python từ bản 3.11 và chạy lệnh trong bản sao trên máy. Hai lệnh đầu tư cần Windows và trạm cục bộ.</p>
+    <h2>Cài riêng</h2>
+    <p>Tại thư mục gốc của bản sao, cài gói vào môi trường Python hiện tại nếu cần gọi lệnh từ thư mục khác. Lệnh thứ hai khởi tạo trạm tài chính cục bộ.</p>
+    <pre><code>python -m pip install .
+python scripts/station_resolve.py init</code></pre>
+    <h2>Cài cùng OpcOS</h2>
+    <p>Mở bản sao dưới <code>plugins/agent-finance-team</code>. Khi bản đồ trạm chưa có phòng tài chính, đặt <code>WS_AGENT_FINANCE_TEAM</code> tới đường dẫn tuyệt đối của trạm tài chính cục bộ.</p>
+    <pre><code>python scripts/station_resolve.py root</code></pre>
+    <p><a href="https://github.com/OPC-VN/agent-finance-team/blob/main/GUIDE.vi.md">Hướng dẫn đầy đủ và ví dụ chạy thử</a></p>
+  </section>
+</main>
+</body>
+</html>

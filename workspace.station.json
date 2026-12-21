@@ -1,0 +1,35 @@
+{
+  "version": 2,
+  "repo_key": "agent-finance-team",
+  "station_env": "WS_AGENT_FINANCE_TEAM",
+  "area_id": "finance_workspace",
+  "station_kind": "department",
+  "clients": true,
+  "legacy_envs": ["WS_AGENT_FINANCE_LEGAL_TEAM", "WS_AGENT_INVESTING_TEAM"],
+  "slots": {
+    "financial_model": {"path": "04_FINANCIAL_MODEL"},
+    "financial_planning": {"path": "05_FINANCIAL_PLANNING"},
+    "financial_reports": {"path": "06_FINANCIAL_REPORTS"},
+    "financial_risk": {"path": "07_FINANCIAL_RISK"},
+    "cap_table": {"path": "08_INVESTMENT_FUNDING/Cap_Table"},
+    "pitch_financials": {"path": "08_INVESTMENT_FUNDING/Investor_Pitch_Financials"},
+    "loans": {"path": "08_INVESTMENT_FUNDING/Bank_Loans"},
+    "metrics": {"path": "08_INVESTMENT_FUNDING/offline-price-metrics"},
+    "meetings": {"path": "99_MEETING_NOTES"},
+    "uat": {"path": ".station/uat"},
+    "state": {"path": ".station"}
+  },
+  "standalone_scaffold": [
+    "04_FINANCIAL_MODEL",
+    "05_FINANCIAL_PLANNING",
+    "06_FINANCIAL_REPORTS",
+    "07_FINANCIAL_RISK",
+    "08_INVESTMENT_FUNDING/Cap_Table",
+    "08_INVESTMENT_FUNDING/Investor_Pitch_Financials",
+    "08_INVESTMENT_FUNDING/Bank_Loans",
+    "08_INVESTMENT_FUNDING/offline-price-metrics",
+    "99_MEETING_NOTES",
+    ".station/uat",
+    ".station"
+  ]
+}

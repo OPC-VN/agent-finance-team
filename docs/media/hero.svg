@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="320" viewBox="0 0 960 320" role="img" aria-labelledby="title desc">
+  <title id="title">Agent Finance Team</title>
+  <desc id="desc">Two charts on fictional data. Budget and actual are 100 and 120. Observed closes are 100, 120, 90, and 110.</desc>
+  <rect width="960" height="320" rx="18" fill="#0b111a"/>
+  <text x="32" y="45" fill="#e5eef8" font-family="system-ui, sans-serif" font-size="22" font-weight="700">Agent Finance Team</text>
+  <text x="927" y="45" text-anchor="end" fill="#a8bed1" font-family="system-ui, sans-serif" font-size="14">Synthetic fixtures</text>
+  <rect x="32" y="68" width="432" height="220" rx="14" fill="#131f2e" stroke="#31445a"/>
+  <rect x="496" y="68" width="432" height="220" rx="14" fill="#131f2e" stroke="#31445a"/>
+  <g font-family="system-ui, sans-serif" font-size="18" font-weight="650" fill="#e5eef8">
+    <text x="56" y="108">Budget variance</text>
+    <text x="520" y="108">Closing prices</text>
+  </g>
+  <g fill="#b9ccdc" font-family="system-ui, sans-serif" font-size="15">
+    <text x="56" y="159">Budget</text>
+    <text x="56" y="216">Actual</text>
+    <text x="396" y="159">100</text>
+    <text x="396" y="216">120</text>
+  </g>
+  <rect x="132" y="140" width="200" height="25" rx="5" fill="#59768e"/>
+  <rect x="132" y="197" width="240" height="25" rx="5" fill="#60e5ce"/>
+  <text x="56" y="265" fill="#60e5ce" font-family="system-ui, sans-serif" font-size="15">Actual − budget = 20 VND</text>
+  <path d="M536 144H885M536 190H885M536 236H885" stroke="#34465a" stroke-dasharray="4 4"/>
+  <path d="M556 205L659 145L763 235L866 175" fill="none" stroke="#65c7ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#65c7ff">
+    <circle cx="556" cy="205" r="5"/><circle cx="659" cy="145" r="5"/>
+    <circle cx="763" cy="235" r="5"/><circle cx="866" cy="175" r="5"/>
+  </g>
+  <g fill="#d4e3ef" font-family="system-ui, sans-serif" font-size="14" text-anchor="middle">
+    <text x="556" y="189">100</text><text x="659" y="131">120</text>
+    <text x="763" y="259">90</text><text x="866" y="159">110</text>
+  </g>
+</svg>

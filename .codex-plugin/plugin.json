@@ -1,0 +1,16 @@
+{
+  "name": "agent-finance-team",
+  "version": "0.3.0",
+  "description": "Draft budget variance memos and run synthetic offline investment research.",
+  "author": {
+    "name": "Nguyễn Quang Đức"
+  },
+  "license": "MIT",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Agent Finance Team",
+    "shortDescription": "Budget variance and offline investment research drafts.",
+    "category": "Productivity",
+    "capabilities": ["Interactive", "Read", "Write"]
+  }
+}

@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-finance-team"
+version = "0.3.0"
+description = "Draft financial analysis and offline investment research."
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.setuptools]
+packages = ["finance_team", "finance_team.fund_research", "finance_team.offline_price_metrics"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

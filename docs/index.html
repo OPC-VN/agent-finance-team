@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="opcos-site-template" content="index/1">
+<title>Agent Finance Team</title>
+<meta property="og:image" content="media/social-preview.png">
+<meta name="description" content="Draft budget variance memos and run synthetic offline investment research.">
+<style>
+:root {
+  --bg: #0b0b0e;
+  --bg-elevated: #111115;
+  --panel: #121216;
+  --panel-2: #18181d;
+  --rail: #0f0f12;
+  --active-nav: #161a22;
+  --text: #f4f4f6;
+  --text-soft: #b8b8c2;
+  --accent: #00d4ff;
+  --accent-cool: #38bdf8;
+  --accent-glow: rgba(0, 212, 255, .32);
+  --border: rgba(255, 255, 255, .08);
+  --border-strong: rgba(255, 255, 255, .16);
+  --hover: rgba(255, 255, 255, .05);
+  --btn-light-bg: #f4f4f6;
+  --btn-light-fg: #0b0b0d;
+  --stage-bg: #07090e;
+  --font-sans: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --space-5: 16px;
+  --space-7: 256px;
+  --size-topbar: 54px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+  --radius-full: 999px;
+  --shadow-focus: 0 0 0 2px var(--accent-glow);
+  --shadow-pop: 0 8px 24px rgba(0, 0, 0, .35);
+  --shadow-stage: 0 24px 60px rgba(0, 0, 0, .55);
+  --bg-tint: var(--bg-elevated); --surface: var(--panel); --surface-2: var(--panel-2); --muted: var(--text-soft); --faint: var(--text-soft);
+  --accent-ink: var(--accent); --accent-weak: var(--hover); --accent-solid: var(--accent); --accent-solid-hover: var(--accent-cool); --on-accent: var(--btn-light-fg);
+  --code-bg: var(--stage-bg); --code-text: var(--text);
+  --radius: var(--radius-xl); --radius-xs: var(--radius-sm); --radius-pill: var(--radius-full);
+  --shadow-sm: var(--shadow-pop);
+  --sans: var(--font-sans); --mono: var(--font-mono);
+  --gutter: 22px; --maxw: 1160px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 16px/1.6 var(--sans); }
+a { color: var(--accent); }
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gutter); }
+header.top { border-bottom: 1px solid var(--border); background: var(--bg-tint); }
+header.top .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding-top: 12px; padding-bottom: 12px; }
+header.top .brand { font-weight: 700; margin-right: auto; }
+nav a { font: 500 14.5px/1.4 var(--sans); text-decoration: none; color: var(--muted); padding: 4px 10px; border-radius: var(--radius-pill); }
+nav a:hover { background: var(--accent-weak); color: var(--accent-ink); }
+.lang a { font-size: 14.5px; font-weight: 600; padding: 4px 10px; border: 1px solid var(--border-strong); border-radius: var(--radius-pill); text-decoration: none; }
+section { padding: 56px 0; border-bottom: 1px solid var(--border); }
+.eyebrow { font: 600 12.5px/1.4 var(--sans); letter-spacing: .04em; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 8px; }
+h1 { font: 800 clamp(30px, 5vw, 46px)/1.15 var(--sans); letter-spacing: -.02em; margin: 0 0 16px; }
+h2 { font: 800 clamp(26px, 4vw, 35px)/1.15 var(--sans); letter-spacing: -.02em; margin: 0 0 16px; }
+h3 { font: 700 18px/1.3 var(--sans); margin: 0 0 8px; }
+.lead { font-size: 18px; color: var(--muted); max-width: 62ch; }
+.hero-img { display: block; max-width: 100%; height: auto; margin-top: 24px; border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 24px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow-sm); }
+.card p { margin: 0; font-size: 14.5px; color: var(--muted); }
+pre { background: var(--code-bg); color: var(--code-text); border-radius: var(--radius-sm); padding: 16px; overflow-x: auto; font: 400 14px/1.6 var(--mono); }
+code { font-family: var(--mono); background: var(--surface-2); border-radius: var(--radius-xs); padding: 1px 6px; }
+pre code { background: none; padding: 0; }
+.btn { display: inline-block; margin-top: 16px; padding: 10px 18px; border-radius: var(--radius-sm); background: var(--accent-solid); color: var(--on-accent); font: 600 15px/1.2 var(--sans); text-decoration: none; }
+.btn:hover { background: var(--accent-solid-hover); }
+footer { background: var(--bg-tint); padding: 36px 0; font-size: 14.5px; color: var(--faint); }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <span class="brand">Agent Finance Team</span>
+    <nav aria-label="Sections">
+      <a href="#intro">Intro</a>
+      <a href="#install">Install</a>
+      <a href="#usage">Usage</a>
+      <a href="#features">Features</a>
+      <a href="#docs">Docs</a>
+      <a href="#license">License</a>
+    </nav>
+    <div class="lang">
+      <a href="#" data-lang-link="en">EN</a>
+      <a href="#" data-lang-link="vi">VI</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="intro">
+    <div data-lang="en">
+      <p class="eyebrow">agent-finance-team</p>
+      <h1>Budget variance and offline investment research</h1>
+      <p class="lead">Compare actuals with budget and inspect fund and closing-price reports. Start with the supplied synthetic data and keep each result as a draft for human review.</p>
+      <img class="hero-img" src="media/hero.svg" alt="Synthetic budget and actual bars beside four closing-price observations" width="960" height="320">
+    </div>
+    <div data-lang="vi" hidden>
+      <p class="eyebrow">agent-finance-team</p>
+      <h1>So ngân sách và nghiên cứu đầu tư ngoại tuyến</h1>
+      <p class="lead">So thực tế với ngân sách, đọc báo cáo quỹ và chỉ số giá đóng cửa. Bắt đầu bằng dữ kiện giả và giữ đầu ra ở trạng thái chờ người rà soát.</p>
+      <img class="hero-img" src="media/hero.svg" alt="Cột ngân sách và thực tế bên cạnh bốn mốc giá đóng cửa giả" width="960" height="320">
+    </div>
+  </section>
+
+  <section id="install">
+    <div data-lang="en">
+      <h2>Install</h2>
+      <p>Use Python 3.11 or newer and Windows for the investment commands. Follow the <a href="install/index.html">installation steps</a> for a standalone checkout or an OpcOS workspace.</p>
+      <pre><code>python -m pip install .</code></pre>
+    </div>
+    <div data-lang="vi" hidden>
+      <h2>Cài đặt</h2>
+      <p>Cần Python từ bản 3.11 và Windows cho các lệnh đầu tư. Xem <a href="install/index.html">cách cài đặt</a> để mở bản cài riêng hoặc dùng trạm OpcOS.</p>
+      <pre><code>python -m pip install .</code></pre>
+    </div>
+  </section>
+
+  <section id="usage">
+    <div data-lang="en">
+      <h2>Usage</h2>
+      <p>Run from the checkout root. Resolve the finance workspace and choose a fresh output path. The guide includes a complete three-command walkthrough.</p>
+      <pre><code>python scripts/station_resolve.py root</code></pre>
+    </div>
+    <div data-lang="vi" hidden>
+      <h2>Cách dùng</h2>
+      <p>Chạy ở thư mục gốc. Xác định đường dẫn trạm tài chính và chọn chỗ ghi mới. Hướng dẫn có ví dụ chạy đủ ba lệnh.</p>
+      <pre><code>python scripts/station_resolve.py root</code></pre>
+    </div>
+  </section>
+
+  <section id="features">
+    <div data-lang="en">
+      <h2>Features</h2>
+      <div class="grid">
+        <div class="card"><h3>Budget variance</h3><p>Subtract budget from actual when the period, currency, and unit match. Keep unexplained or missing figures open for review.</p></div>
+        <div class="card"><h3>Fund research</h3><p>Inspect flags from deterministic rules on a dated synthetic snapshot. Forecasts are marked unavailable.</p></div>
+        <div class="card"><h3>Closing-price metrics</h3><p>Calculate period price change and maximum drawdown. Inspect observation times, availability timestamps, and coverage.</p></div>
+      </div>
+    </div>
+    <div data-lang="vi" hidden>
+      <h2>Tính năng</h2>
+      <div class="grid">
+        <div class="card"><h3>Chênh lệch ngân sách</h3><p>Lấy số thực tế trừ ngân sách khi cùng kỳ, tiền tệ và đơn vị. Đánh dấu mục thiếu căn cứ để rà soát.</p></div>
+        <div class="card"><h3>Nghiên cứu quỹ</h3><p>Đọc cờ kiểm tra từ quy tắc xác định trên bản chụp giả có ngày chốt. Báo cáo ghi rõ dự báo chưa có.</p></div>
+        <div class="card"><h3>Chỉ số giá đóng cửa</h3><p>Tính biến động giá trong kỳ và mức sụt giảm tối đa. Đối chiếu thời điểm quan sát, thời điểm biết dữ liệu và độ phủ.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="docs">
+    <div data-lang="en">
+      <h2>Documentation</h2>
+      <p>Follow the guide to run the commands and see <a href="https://github.com/OPC-VN/agent-finance-team/blob/main/docs/media/sample-output.md">sample outputs on synthetic data</a>.</p>
+      <a class="btn" href="https://github.com/OPC-VN/agent-finance-team/blob/main/GUIDE.md">Guide</a>
+    </div>
+    <div data-lang="vi" hidden>
+      <h2>Tài liệu</h2>
+      <p>Làm theo hướng dẫn để chạy lệnh và xem <a href="https://github.com/OPC-VN/agent-finance-team/blob/main/docs/media/sample-output.vi.md">kết quả trên dữ kiện giả</a>.</p>
+      <a class="btn" href="https://github.com/OPC-VN/agent-finance-team/blob/main/GUIDE.vi.md">Hướng dẫn</a>
+    </div>
+  </section>
+
+  <section id="license">
+    <div data-lang="en">
+      <h2>License and author</h2>
+      <p>Released under the MIT license. Author: Nguyễn Quang Đức (<a href="https://opc-os.one">https://opc-os.one</a>).</p>
+    </div>
+    <div data-lang="vi" hidden>
+      <h2>Giấy phép và tác giả</h2>
+      <p>Phát hành theo giấy phép MIT. Tác giả: Nguyễn Quang Đức (<a href="https://opc-os.one">https://opc-os.one</a>).</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span data-lang="en">MIT license. Nguyễn Quang Đức. Part of OpcOS.</span>
+    <span data-lang="vi" hidden>Giấy phép MIT. Nguyễn Quang Đức. Thuộc hệ sinh thái OpcOS.</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  function setLang(lang) {
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-lang]").forEach(function (el) { el.hidden = el.getAttribute("data-lang") !== lang; });
+  }
+  document.querySelectorAll("[data-lang-link]").forEach(function (a) {
+    a.addEventListener("click", function (e) { e.preventDefault(); setLang(a.getAttribute("data-lang-link")); });
+  });
+})();
+</script>
+</body>
+</html>
